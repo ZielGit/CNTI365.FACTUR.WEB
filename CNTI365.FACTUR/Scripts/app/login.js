@@ -45,13 +45,16 @@ $("#btningresar").on("click", function () {
         params.pass = pass;
         Post("Login/Acceder", params).done(function (datos) {
 
-            if (datos.dt.response == "ok") {
+            /* response llega null si la API rechaza el token de la aplicacion */
+            let respuesta = datos.dt ? datos.dt.response : null;
+
+            if (respuesta == "ok") {
                 window.location = fnBaseURLWeb("Panel/Panel");
             } else {
                 swal({
                     position: "top-end",
                     type: "error",
-                    title: datos.dt.response,
+                    title: respuesta || "No se pudo validar el acceso con el servicio",
                     text: 'Valide los campos solicitados o contacte con el administrador',
                     showConfirmButton: true,
                     timer: 60000,

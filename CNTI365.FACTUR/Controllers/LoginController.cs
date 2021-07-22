@@ -25,8 +25,17 @@ namespace CNTI365.FACTUR.Controllers
             paramss.pass = clave;
 
             var rpt = bulogin.Acceder(paramss);
-            Session.Set(GlobalKey.CurrentUser, rpt);
-            SetCurrenUser(rpt);
+
+            /* Solo se crea la sesion si la API valido el acceso */
+            if (rpt != null && rpt.response == "ok")
+            {
+                Session.Set(GlobalKey.CurrentUser, rpt);
+                SetCurrenUser(rpt);
+            }
+            else
+            {
+                Session.Clear();
+            }
 
             return Json(new { dt = rpt });
         }
